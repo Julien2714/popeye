@@ -1,0 +1,18 @@
+services:
+  poll:
+    build: ./poll
+    environment:
+      REDIS_HOST: redis
+    ports:
+      - "127.0.0.1:8080:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:8
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
